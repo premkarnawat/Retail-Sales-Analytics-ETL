@@ -1,0 +1,9 @@
+import pandas as pd
+import os
+
+RAW_DIR = "data/raw"
+CLEANED_DIR = "data/cleaned"
+
+orders = pd.read_csv(os.path.join(RAW_DIR, "olist_orders_dataset.csv"))
+orders["order_purchase_timestamp"] = pd.to_datetime(orders["order_purchase_timestamp"])
+orders.to_csv(os.path.join(CLEANED_DIR, "orders_cleaned.csv"), index=False)
